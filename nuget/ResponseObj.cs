@@ -71,6 +71,18 @@ namespace APIVerve.API.WHOISLookup
         [JsonProperty("nameServers")]
         public string[] NameServers { get; set; }
 
+        [JsonProperty("domain")]
+        public string Domain { get; set; }
+
+        [JsonProperty("registrableDomain")]
+        public string RegistrableDomain { get; set; }
+
+        [JsonProperty("tld")]
+        public string Tld { get; set; }
+
+        [JsonProperty("status")]
+        public string Status { get; set; }
+
         [JsonProperty("statusDetails")]
         public StatusDetail[] StatusDetails { get; set; }
 
@@ -82,27 +94,6 @@ namespace APIVerve.API.WHOISLookup
 
         [JsonProperty("isPendingDelete")]
         public bool? IsPendingDelete { get; set; }
-
-        [JsonProperty("registrantOrganization")]
-        public string RegistrantOrganization { get; set; }
-
-        [JsonProperty("registrantCountry")]
-        public string RegistrantCountry { get; set; }
-
-        [JsonProperty("isPrivacyProtected")]
-        public bool? IsPrivacyProtected { get; set; }
-
-        [JsonProperty("domain")]
-        public string Domain { get; set; }
-
-        [JsonProperty("fetchedAtUTC")]
-        public DateTimeOffset? FetchedAtUtc { get; set; }
-
-        [JsonProperty("tld")]
-        public string Tld { get; set; }
-
-        [JsonProperty("status")]
-        public string Status { get; set; }
 
         [JsonProperty("domainAgeDays")]
         public long? DomainAgeDays { get; set; }
@@ -118,6 +109,21 @@ namespace APIVerve.API.WHOISLookup
 
         [JsonProperty("trustLevel")]
         public string TrustLevel { get; set; }
+
+        [JsonProperty("createdDateISO")]
+        public DateTimeOffset? CreatedDateIso { get; set; }
+
+        [JsonProperty("expiryDateISO")]
+        public DateTimeOffset? ExpiryDateIso { get; set; }
+
+        [JsonProperty("updatedDateISO")]
+        public DateTimeOffset? UpdatedDateIso { get; set; }
+
+        [JsonProperty("registrantContact")]
+        public object RegistrantContact { get; set; }
+
+        [JsonProperty("fetchedAtUTC")]
+        public DateTimeOffset? FetchedAtUtc { get; set; }
     }
 
     public partial class StatusDetail
