@@ -38,22 +38,24 @@ declare module '@apiverve/whoislookup' {
       registrarAbuseContactEmail: null | string;
       registrarAbuseContactPhone: null | string;
       nameServers:                (null | string)[];
+      domain:                     null | string;
+      registrableDomain:          null | string;
+      tld:                        null | string;
+      status:                     null | string;
       statusDetails:              StatusDetail[];
       isTransferLocked:           boolean | null;
       isOnHold:                   boolean | null;
       isPendingDelete:            boolean | null;
-      registrantOrganization:     null | string;
-      registrantCountry:          null | string;
-      isPrivacyProtected:         boolean | null;
-      domain:                     null | string;
-      fetchedAtUTC:               Date | null;
-      tld:                        null | string;
-      status:                     null | string;
       domainAgeDays:              number | null;
       domainAgeYears:             number | null;
       isRecentlyRegistered:       boolean | null;
       trustScore:                 number | null;
       trustLevel:                 null | string;
+      createdDateISO:             Date | null;
+      expiryDateISO:              Date | null;
+      updatedDateISO:             Date | null;
+      registrantContact:          null;
+      fetchedAtUTC:               Date | null;
   }
   
   interface StatusDetail {
