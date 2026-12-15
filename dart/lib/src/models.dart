@@ -69,22 +69,24 @@ class WhoislookupData {
   String? registrarAbuseContactEmail;
   String? registrarAbuseContactPhone;
   List<String>? nameServers;
+  String? domain;
+  String? registrableDomain;
+  String? tld;
+  String? status;
   List<WhoislookupDataStatusdetailsItem>? statusDetails;
   bool? isTransferLocked;
   bool? isOnHold;
   bool? isPendingDelete;
-  String? registrantOrganization;
-  String? registrantCountry;
-  bool? isPrivacyProtected;
-  String? domain;
-  String? fetchedAtUTC;
-  String? tld;
-  String? status;
   num? domainAgeDays;
   num? domainAgeYears;
   bool? isRecentlyRegistered;
   num? trustScore;
   String? trustLevel;
+  String? createdDateISO;
+  String? expiryDateISO;
+  String? updatedDateISO;
+  dynamic registrantContact;
+  String? fetchedAtUTC;
 
   WhoislookupData({
     this.domainName,
@@ -100,22 +102,24 @@ class WhoislookupData {
     this.registrarAbuseContactEmail,
     this.registrarAbuseContactPhone,
     this.nameServers,
+    this.domain,
+    this.registrableDomain,
+    this.tld,
+    this.status,
     this.statusDetails,
     this.isTransferLocked,
     this.isOnHold,
     this.isPendingDelete,
-    this.registrantOrganization,
-    this.registrantCountry,
-    this.isPrivacyProtected,
-    this.domain,
-    this.fetchedAtUTC,
-    this.tld,
-    this.status,
     this.domainAgeDays,
     this.domainAgeYears,
     this.isRecentlyRegistered,
     this.trustScore,
     this.trustLevel,
+    this.createdDateISO,
+    this.expiryDateISO,
+    this.updatedDateISO,
+    this.registrantContact,
+    this.fetchedAtUTC,
   });
 
   factory WhoislookupData.fromJson(Map<String, dynamic> json) => WhoislookupData(
@@ -132,22 +136,24 @@ class WhoislookupData {
       registrarAbuseContactEmail: json['registrarAbuseContactEmail'],
       registrarAbuseContactPhone: json['registrarAbuseContactPhone'],
       nameServers: (json['nameServers'] as List?)?.cast<String>(),
+      domain: json['domain'],
+      registrableDomain: json['registrableDomain'],
+      tld: json['tld'],
+      status: json['status'],
       statusDetails: (json['statusDetails'] as List?)?.map((e) => WhoislookupDataStatusdetailsItem.fromJson(e)).toList(),
       isTransferLocked: json['isTransferLocked'],
       isOnHold: json['isOnHold'],
       isPendingDelete: json['isPendingDelete'],
-      registrantOrganization: json['registrantOrganization'],
-      registrantCountry: json['registrantCountry'],
-      isPrivacyProtected: json['isPrivacyProtected'],
-      domain: json['domain'],
-      fetchedAtUTC: json['fetchedAtUTC'],
-      tld: json['tld'],
-      status: json['status'],
       domainAgeDays: json['domainAgeDays'],
       domainAgeYears: json['domainAgeYears'],
       isRecentlyRegistered: json['isRecentlyRegistered'],
       trustScore: json['trustScore'],
       trustLevel: json['trustLevel'],
+      createdDateISO: json['createdDateISO'],
+      expiryDateISO: json['expiryDateISO'],
+      updatedDateISO: json['updatedDateISO'],
+      registrantContact: json['registrantContact'],
+      fetchedAtUTC: json['fetchedAtUTC'],
     );
 }
 

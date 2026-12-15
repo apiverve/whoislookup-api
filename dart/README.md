@@ -1,6 +1,6 @@
 # WHOIS Lookup API - Dart/Flutter Client
 
-WHOIS Lookup is a domain WHOIS API that reads the registry's RDAP or WHOIS record for any domain and returns the registrar, creation and expiry dates, nameservers, EPP status codes explained in plain English, transfer-lock and privacy flags, the registrant country where it is published, and domain age in days and years.
+WHOIS Lookup is a domain WHOIS API that reads the registry's RDAP or WHOIS record for any domain and returns the registrar, creation and expiry dates, nameservers, EPP status codes explained in plain English, transfer-lock and privacy flags, the registrant country where it is published, and domain age in days and years. Paid plans add DNSSEC status, registrar abuse contacts, a trust score and the registrant's contact email or web form where the record publishes one.
 
 [![pub package](https://img.shields.io/pub/v/apiverve_whoislookup.svg)](https://pub.dev/packages/apiverve_whoislookup)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
@@ -13,7 +13,7 @@ Add this to your `pubspec.yaml`:
 
 ```yaml
 dependencies:
-  apiverve_whoislookup: ^1.2.7
+  apiverve_whoislookup: ^1.2.8
 ```
 
 Then run:
@@ -58,10 +58,10 @@ void main() async {
     "expiryDate": "2029-02-23T05:00:00Z",
     "updatedDate": "2023-01-17T00:16:21Z",
     "domainStatus": [
-      "client delete prohibited https://icann.org/epp#client delete prohibited",
-      "client renew prohibited https://icann.org/epp#client renew prohibited",
-      "client transfer prohibited https://icann.org/epp#client transfer prohibited",
-      "client update prohibited https://icann.org/epp#client update prohibited"
+      "client delete prohibited https://icann.org/epp#clientDeleteProhibited",
+      "client renew prohibited https://icann.org/epp#clientRenewProhibited",
+      "client transfer prohibited https://icann.org/epp#clientTransferProhibited",
+      "client update prohibited https://icann.org/epp#clientUpdateProhibited"
     ],
     "dNSSEC": "unsigned",
     "registrar": "GoDaddy.com, LLC",
@@ -70,11 +70,15 @@ void main() async {
     "registrarAbuseContactEmail": "abuse@godaddy.com",
     "registrarAbuseContactPhone": "tel:480-624-2505",
     "nameServers": [
-      "ns-cloud-a2.googledomains.com",
-      "ns-cloud-a3.googledomains.com",
       "ns-cloud-a4.googledomains.com",
-      "ns-cloud-a1.googledomains.com"
+      "ns-cloud-a1.googledomains.com",
+      "ns-cloud-a2.googledomains.com",
+      "ns-cloud-a3.googledomains.com"
     ],
+    "domain": "myspace.com",
+    "registrableDomain": "myspace.com",
+    "tld": "com",
+    "status": "active",
     "statusDetails": [
       {
         "code": "clientDeleteProhibited",
@@ -100,18 +104,16 @@ void main() async {
     "isTransferLocked": true,
     "isOnHold": false,
     "isPendingDelete": false,
-    "registrantOrganization": "Domains By Proxy, LLC",
-    "registrantCountry": "US",
-    "isPrivacyProtected": true,
-    "domain": "myspace.com",
-    "fetchedAtUTC": "2025-12-17T01:54:05.069Z",
-    "tld": "com",
-    "status": "active",
-    "domainAgeDays": 11094,
-    "domainAgeYears": 30.4,
+    "domainAgeDays": 11247,
+    "domainAgeYears": 30.8,
     "isRecentlyRegistered": false,
     "trustScore": 93,
-    "trustLevel": "high"
+    "trustLevel": "high",
+    "createdDateISO": "1996-02-22T05:00:00Z",
+    "expiryDateISO": "2029-02-23T05:00:00Z",
+    "updatedDateISO": "2023-01-17T00:16:21Z",
+    "registrantContact": null,
+    "fetchedAtUTC": "2026-12-08T22:02:48.580Z"
   }
 }
 ```
